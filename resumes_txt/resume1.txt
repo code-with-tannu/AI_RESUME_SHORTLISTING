@@ -1,0 +1,5 @@
+Name: Tanisha Nirgudiya
+Email: tanisha@example.com
+Skills: Python, SQL, Machine Learning, Pandas, Flask
+Education: B.Tech in Information Technology
+Experience: Internship at XYZ Company for 3 months

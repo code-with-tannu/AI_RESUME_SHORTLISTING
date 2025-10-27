@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h2 class="text-center mb-4">All Uploaded Resumes</h2>
+    {% if resumes %}
+    <table class="table table-bordered table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Candidate</th>
+                <th>Email</th>
+                <th>Skills</th>
+                <th>Preview</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for resume in resumes %}
+            <tr>
+                <td>{{ resume.candidate_name }}</td>
+                <td>{{ resume.email }}</td>
+                <td>{{ resume.skills|join(', ') }}</td>
+                <td>{{ resume.resume_text }}</td>
+                <td>
+                    <a href="{{ url_for('view_resume', resume_id=resume.resume_id) }}" class="btn btn-sm btn-info">
+                        View
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="alert alert-warning text-center">No resumes found yet!</div>
+    {% endif %}
+</div>
+{% endblock %}

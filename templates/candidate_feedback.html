@@ -1,0 +1,35 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center" style="color:#00c9a7;">HR Feedback on Your Resumes</h2>
+
+    {% if resumes %}
+    <table class="table table-bordered mt-4">
+        <thead class="table-dark">
+            <tr>
+                <th>Filename</th>
+                <th>Status</th>
+                <th>Feedback</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in resumes %}
+            <tr>
+                <td>{{ r.filename }}</td>
+                <td>
+                    {% if r.hr_status == 'Accepted' %}
+                    <span class="badge bg-success">Accepted</span>
+                    {% else %}
+                    <span class="badge bg-danger">Rejected</span>
+                    {% endif %}
+                </td>
+                <td>{{ r.hr_feedback or 'No feedback given' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="alert alert-info text-center mt-4">No HR responses yet.</div>
+    {% endif %}
+</div>
+{% endblock %}

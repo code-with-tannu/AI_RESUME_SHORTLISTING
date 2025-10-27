@@ -1,0 +1,72 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="container-main">
+  <h3 class="text-center mb-4" style="color:#00c9a7; font-weight:700;">Job Matches</h3>
+
+  <!-- Flash Messages -->
+  <div class="flash-container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    {% for category, message in messages %}
+    <div class="flash-message {{ category }}">{{ message }}</div>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+  </div>
+
+  {% if jobs %}
+  <div class="row g-4">
+    {% for job in jobs %}
+    <div class="col-md-6 col-sm-12">
+      <div class="card auth-card p-3 h-100 shadow-sm border-0">
+        <h5 style="color:#00c9a7; font-weight:700;">{{ job.title }} at {{ job.company }}</h5>
+        <p><b>Location:</b> {{ job.location }}</p>
+        <p><b>Match Score:</b>
+          <span style="color:#00b089;">{{ job.score }}%</span>
+        </p>
+        <p><b>Matched Skills:</b>
+          {% if job.matched_skills %}
+          {{ job.matched_skills | join(', ') }}
+          {% else %}
+          <span class="text-muted">No matching skills found</span>
+          {% endif %}
+        </p>
+        <p><b>Missing Skills:</b>
+          {% if job.missing_skills %}
+          {{ job.missing_skills | join(', ') }}
+          {% else %}
+          <span class="text-muted">None</span>
+          {% endif %}
+        </p>
+        <p><b>Description:</b> {{ job.jd }}</p>
+
+        <!-- ✅ Apply or Upload Resume Button -->
+        {% if has_resume %}
+        <form action="{{ url_for('apply_job', job_id=job.job_id) }}" method="POST">
+          <button type="submit" class="btn btn-custom mt-2 w-100 py-2">Apply Now</button>
+        </form>
+        {% else %}
+        <a href="{{ url_for('upload_resume') }}" class="btn btn-warning mt-2 w-100 py-2">
+          Upload Resume to Apply
+        </a>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="text-center text-muted mt-4">No jobs available or no resumes uploaded yet.</p>
+  {% endif %}
+</div>
+
+<script>
+  // Auto-hide flash messages after 4 seconds
+  setTimeout(() => {
+    document.querySelectorAll('.flash-message').forEach(el => {
+      el.style.transition = "all 0.5s ease";
+      el.style.opacity = "0";
+      setTimeout(() => el.remove(), 500);
+    });
+  }, 4000);
+</script>
+{% endblock %}

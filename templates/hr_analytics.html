@@ -1,0 +1,116 @@
+{% extends "layout.html" %}
+{% block title %}HR Analytics{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center mb-4" style="color:#00c9a7; font-weight:700;">HR Analytics Dashboard</h2>
+
+    <!-- Stats Cards -->
+    <div class="row text-center mb-4">
+        <div class="col-md-3">
+            <div class="card shadow-sm p-3" style="border-left:5px solid #00c9a7;">
+                <h4>{{ total_candidates or 0 }}</h4>
+                <p>Total Candidates</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm p-3" style="border-left:5px solid #008c7a;">
+                <h4>{{ total_resumes or 0 }}</h4>
+                <p>Resumes Uploaded</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm p-3" style="border-left:5px solid #ffb703;">
+                <h4>{{ pending_count or 0 }}</h4>
+                <p>Pending Reviews</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm p-4">
+                <h5 class="text-center mb-3" style="color:#00c9a7;">Accepted vs Rejected</h5>
+                <canvas id="statusChart"></canvas>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm p-4">
+                <h5 class="text-center mb-3" style="color:#00c9a7;">Top 5 Candidates (Match Score)</h5>
+                <canvas id="matchChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Safe JSON Data -->
+<script id="chart-data" type="application/json">
+{
+  "accepted": {{ accepted_count|default(0) }},
+  "rejected": {{ rejected_count|default(0) }},
+  "pending": {{ pending_count|default(0) }},
+  "names": {{ candidate_names|tojson|safe }},
+  "scores": {{ scores|tojson|safe }}
+}
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const data = JSON.parse(document.getElementById("chart-data").textContent);
+
+        const statusCtx = document.getElementById('statusChart').getContext('2d');
+        new Chart(statusCtx, {
+            type: 'pie',
+            data: {
+                labels: ['Accepted', 'Rejected', 'Pending'],
+                datasets: [{
+                    data: [data.accepted, data.rejected, data.pending],
+                    backgroundColor: ['#00c9a7', '#ff4d4d', '#ffb703']
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+
+        const matchCtx = document.getElementById('matchChart').getContext('2d');
+        new Chart(matchCtx, {
+            type: 'bar',
+            data: {
+                labels: data.names,
+                datasets: [{
+                    label: 'Match Score (%)',
+                    data: data.scores,
+                    backgroundColor: '#00c9a7',
+                    borderRadius: 10
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: { y: { beginAtZero: true, max: 100 } },
+                plugins: { legend: { display: false } }
+            }
+        });
+    });
+</script>
+
+<style>
+    .card {
+        border-radius: 15px;
+        background: #fff;
+        transition: 0.3s;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    }
+</style>
+{% endblock %}

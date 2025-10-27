@@ -1,0 +1,109 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="container container-main mt-5">
+    <h2 class="mb-4 text-center" style="color:#00c9a7; font-weight:700;">All Resumes</h2>
+
+    <!-- Flash Messages -->
+    <div class="flash-container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div class="flash-message {{ category }}">{{ message }}</div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+    </div>
+
+    {% if resumes %}
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead style="background:#00c9a7; color:#fff; border-radius:10px;">
+                <tr>
+                    <th>Resume Filename</th>
+                    <th>Candidate Name</th>
+                    <th>Job Applied</th>
+                    <th>Match Score</th> <!-- ✅ NEW COLUMN -->
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for resume, application, user, job in resumes %}
+                <tr style="background:#f8f9fa;">
+                    <!-- Resume Filename -->
+                    <td>{{ resume.filename }}</td>
+
+                    <!-- Candidate Name -->
+                    <td>{{ user.name }}</td>
+
+                    <!-- Job Title -->
+                    <td>{{ job.title }}</td>
+
+                    <!-- ✅ Match Score (Colored badges) -->
+                    <td>
+                        {% if application.match_score is not none %}
+                        {% set sc = application.match_score %}
+                        {% if sc >= 70 %}
+                        <span class="badge bg-success">{{ '%.2f'|format(sc) }}%</span>
+                        {% elif sc >= 40 %}
+                        <span class="badge bg-warning text-dark">{{ '%.2f'|format(sc) }}%</span>
+                        {% else %}
+                        <span class="badge bg-danger">{{ '%.2f'|format(sc) }}%</span>
+                        {% endif %}
+                        {% else %}
+                        <span class="text-muted">N/A</span>
+                        {% endif %}
+                    </td>
+
+                    <!-- ✅ Application Status -->
+                    <td>
+                        {% if application.status == "Pending" %}
+                        <span class="badge bg-warning text-dark">Pending</span>
+                        {% elif application.status == "Accepted" %}
+                        <span class="badge bg-success">Accepted</span>
+                        {% else %}
+                        <span class="badge bg-danger">Rejected</span>
+                        {% endif %}
+                    </td>
+
+                    <!-- ✅ Actions (Download, Accept, Reject) -->
+                    <td class="d-flex flex-wrap gap-2">
+                        <!-- Download Resume -->
+                        <a href="{{ url_for('download_resume', filename=resume.filename) }}"
+                            class="btn btn-custom btn-sm">Download</a>
+
+                        <form action="{{ url_for('accept_resume', application_id=application.id) }}" method="POST"
+                            style="display:inline;">
+                            <button type="submit" class="btn btn-success btn-sm">Accept</button>
+                        </form>
+
+                        <form action="{{ url_for('reject_resume', application_id=application.id) }}" method="POST"
+                            style="display:inline;">
+                            <input type="text" name="reason" placeholder="Reason"
+                                class="form-control form-control-sm mb-1" required>
+                            <button type="submit" class="btn btn-danger btn-sm">Reject</button>
+                        </form>
+
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="alert alert-info text-center">No resumes found.</div>
+    {% endif %}
+</div>
+
+<!-- ✅ Auto-hide flash messages after 4 seconds -->
+<script>
+    setTimeout(() => {
+        document.querySelectorAll('.flash-message').forEach(el => {
+            el.style.transition = "all 0.5s ease";
+            el.style.opacity = "0";
+            setTimeout(() => el.remove(), 500);
+        });
+    }, 4000);
+</script>
+{% endblock %} ye asa pehle se bna hai isme hi new update kr do ye raha mere view resume ka code dekho

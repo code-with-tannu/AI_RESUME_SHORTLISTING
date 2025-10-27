@@ -1,0 +1,42 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h2>My Applied Jobs</h2>
+    {% if applications %}
+    <table class="table table-bordered table-striped mt-3">
+        <thead>
+            <tr>
+                <th>Job Title</th>
+                <th>Company</th>
+                <th>Applied On</th>
+                <th>Match Score</th>
+                <th>Status</th>
+                <th>Reason</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for app in applications %}
+            <tr>
+                <td>{{ app.job.title }}</td>
+                <td>{{ app.job.company }}</td>
+                <td>{{ app.applied_on.strftime('%Y-%m-%d %H:%M') }}</td>
+                <td>{{ app.match_score|round(2) }}%</td>
+                <td>
+                    {% if app.status == "Pending" %}
+                    <span class="badge bg-warning">Pending</span>
+                    {% elif app.status == "Accepted" %}
+                    <span class="badge bg-success">Accepted</span>
+                    {% else %}
+                    <span class="badge bg-danger">Rejected</span>
+                    {% endif %}
+                </td>
+                <td>{{ app.reason or "-" }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>You have not applied to any jobs yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

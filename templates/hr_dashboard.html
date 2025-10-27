@@ -1,0 +1,31 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="text-center container-main">
+    <h2 style="color:#00c9a7; font-weight:700; margin-bottom:30px;">HR Dashboard</h2>
+
+    <div class="row mt-4 g-3 justify-content-center">
+        <!-- Post Job -->
+        <div class="col-md-4 col-sm-6">
+            <a href="{{ url_for('post_job') }}" class="btn btn-custom w-100 py-3">Post Job</a>
+        </div>
+
+        <!-- View Job Applications -->
+        <div class="col-md-4 col-sm-6">
+            <a href="{{ url_for('view_resumes') }}" class="btn btn-custom w-100 py-3">View Job Applications</a>
+        </div>
+
+        <!-- Match Analysis -->
+        <div class="col-md-4 col-sm-6">
+            <a href="{{ url_for('hr_analytics') }}" class="btn btn-custom w-100 py-3">HR Analytics</a>
+
+        </div>
+
+        <!-- ✅ NEW BUTTON: View All Resumes -->
+        <div class="col-md-4 col-sm-6">
+            <a href="{{ url_for('all_resumes') }}" class="btn btn-outline-primary w-100 py-3">
+                📄 View All Resumes
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,5 @@
+Name: Rajesh Kumar
+Email: rajesh@example.com
+Skills: Java, C++, SQL, AWS, Excel
+Education: B.Tech in Computer Science
+Experience: Worked as a trainee in ABC Company

@@ -1,0 +1,47 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center mb-4" style="color:#00c9a7;">Resume Details</h2>
+
+    <div class="card shadow-sm p-4 mb-4">
+        <h4 style="color:#00c9a7;">Candidate Information</h4>
+        <p><strong>Name:</strong> {{ candidate.name if candidate else 'Unknown' }}</p>
+        <p><strong>Email:</strong> {{ candidate.email if candidate else 'Not available' }}</p>
+        <p><strong>Filename:</strong> {{ resume.filename }}</p>
+    </div>
+
+    <div class="card shadow-sm p-4 mb-4">
+        <h4 style="color:#00c9a7;">Extracted Skills</h4>
+        {% if resume.extracted_skills %}
+        {% for skill in resume.extracted_skills.split(',') %}
+        <span class="badge bg-info text-dark me-1 mb-1">{{ skill.strip() }}</span>
+        {% endfor %}
+        {% else %}
+        <p class="text-muted">No skills extracted.</p>
+        {% endif %}
+    </div>
+
+    <!-- ✅ HR Feedback Section -->
+    <div class="card shadow-sm p-4 mb-4">
+        <h4 style="color:#00c9a7;">HR Feedback</h4>
+        <form method="POST">
+            <div class="mb-3">
+                <textarea name="feedback" class="form-control" rows="3" placeholder="Enter feedback..."
+                    required>{{ resume.hr_feedback or '' }}</textarea>
+            </div>
+            <div class="d-flex gap-2">
+                <button type="submit" name="status" value="Accepted" class="btn btn-success">Accept</button>
+                <button type="submit" name="status" value="Rejected" class="btn btn-danger">Reject</button>
+            </div>
+        </form>
+
+        {% if resume.hr_status != 'Pending' %}
+        <div class="mt-4 p-3 border rounded bg-light">
+            <h6>Previous Response:</h6>
+            <p><strong>Status:</strong> {{ resume.hr_status }}</p>
+            <p><strong>Feedback:</strong> {{ resume.hr_feedback }}</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

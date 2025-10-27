@@ -1,0 +1,100 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<!-- Hero Section -->
+<section class="text-center py-5" style="max-width:900px; margin:auto;">
+    <h1 style="font-size:3rem; color:#00c9a7; font-weight:800; animation:fadeIn 1s ease;">Smart AI Resume Shortlisting</h1>
+    <h2 id="tagline" style="font-size:1.5rem; color:#555; margin-top:15px; animation:fadeIn 1s ease 0.5s;"></h2>
+    <div class="mt-4">
+        <a href="{{ url_for('signup') }}" class="btn btn-primary mx-2 btn-lg" style="border-radius:25px;">Sign Up</a>
+        <a href="{{ url_for('login') }}" class="btn btn-outline-primary mx-2 btn-lg" style="border-radius:25px;">Login</a>
+    </div>
+</section>
+
+<script>
+let i = 0;
+let txt = "Instant Resume Analysis & Smart Candidate Matching";
+let speed = 50;
+function typeWriter() {
+  if (i < txt.length) {
+    document.getElementById("tagline").innerHTML += txt.charAt(i);
+    i++;
+    setTimeout(typeWriter, speed);
+  }
+}
+typeWriter();
+</script>
+
+<!-- Step Highlights -->
+<section class="d-flex justify-content-center gap-4 mt-5 flex-wrap" style="max-width:900px; margin:auto;">
+    <div class="text-center step-card">
+        <p style="font-weight:700; color:#00c9a7; margin-bottom:8px;">Upload</p>
+        <p style="color:#555; font-size:0.9rem;">Resume Easily</p>
+    </div>
+    <div class="text-center step-card">
+        <p style="font-weight:700; color:#00c9a7; margin-bottom:8px;">Analyze</p>
+        <p style="color:#555; font-size:0.9rem;">AI Matching</p>
+    </div>
+    <div class="text-center step-card">
+        <p style="font-weight:700; color:#00c9a7; margin-bottom:8px;">Shortlist</p>
+        <p style="color:#555; font-size:0.9rem;">Smart Candidates</p>
+    </div>
+</section>
+
+<!-- AI Illustration Placeholder / Carousel -->
+<section class="my-5 text-center">
+    <img src="{{ url_for('static', filename='images/ai_placeholder.png') }}" alt="AI Recruitment" style="max-width:80%; border-radius:15px; box-shadow:0 6px 20px rgba(0,0,0,0.15);">
+</section>
+
+<!-- Metrics / Stats -->
+<section class="d-flex justify-content-center gap-5 my-5 flex-wrap text-center">
+    <div>
+        <h3 class="counter" data-target="500">0</h3>
+        <p>Candidates Shortlisted</p>
+    </div>
+    <div>
+        <h3 class="counter" data-target="95">0</h3>
+        <p>% Faster Recruitment</p>
+    </div>
+    <div>
+        <h3 class="counter" data-target="120">0</h3>
+        <p>HRs Empowered</p>
+    </div>
+</section>
+
+<script>
+const counters = document.querySelectorAll('.counter');
+counters.forEach(counter => {
+  const updateCount = () => {
+    const target = +counter.getAttribute('data-target');
+    const count = +counter.innerText;
+    const increment = target / 200;
+    if(count < target){
+      counter.innerText = Math.ceil(count + increment);
+      setTimeout(updateCount, 15);
+    } else {
+      counter.innerText = target;
+    }
+  };
+  updateCount();
+});
+</script>
+
+<!-- Fade-in Animation -->
+<style>
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.step-card {
+    padding:20px; border-radius:15px; background:#e0f7f5; min-width:150px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.08); transition:0.3s;
+}
+.step-card:hover {
+    transform: translateY(-5px);
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+.counter { font-size:2rem; color:#00c9a7; font-weight:700; animation:fadeIn 1s ease; }
+</style>
+
+{% endblock %}

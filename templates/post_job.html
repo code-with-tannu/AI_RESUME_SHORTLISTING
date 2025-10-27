@@ -1,0 +1,23 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="card auth-card mx-auto" style="max-width:600px;">
+    <div class="card-body">
+        <h3 class="card-title text-center mb-4" style="color:#00c9a7; font-weight:700;">Post New Job</h3>
+        <form method="POST">
+            <div class="mb-3">
+                <input type="text" name="title" class="form-control" placeholder="Job Title" required>
+            </div>
+            <div class="mb-3">
+                <input type="text" name="company" class="form-control" placeholder="Company Name" required>
+            </div>
+            <div class="mb-3">
+                <input type="text" name="location" class="form-control" placeholder="Location" required>
+            </div>
+            <div class="mb-3">
+                <textarea name="description" class="form-control" placeholder="Job Description" rows="5" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-custom w-100 py-3">Post Job</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

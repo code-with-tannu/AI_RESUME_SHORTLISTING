@@ -1,0 +1,5 @@
+Name: Priya Sharma
+Email: priya@example.com
+Skills: Django, Python, Machine Learning, AWS, Excel
+Education: B.Tech in IT
+Experience: Internship at LMN Tech for 6 months
